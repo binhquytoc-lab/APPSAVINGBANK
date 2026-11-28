@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="$language">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f6f0">
+  <title>$ui_title</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main class="shell" lang="$language">
+    <script type="application/json" class="client-translations">$client_translations</script>
+    <header class="intro">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <div>
+        <h1>$ui_title</h1>
+        <p>$ui_subtitle</p>
+      </div>
+      <div class="header-tools">
+        <nav class="language-flags" aria-label="$ui_change_language">
+          $language_links
+        </nav>
+        <label class="goose-control toggle-control" for="goose-toggle" hidden>
+          <span>$ui_show_goose</span>
+          <input id="goose-toggle" type="checkbox" role="switch" checked>
+          <span class="toggle-track" aria-hidden="true"></span>
+        </label>
+      </div>
+    </header>
+    <nav class="page-switch" aria-label="$ui_tools">
+      <a href="/?view=savings" data-view="savings"$savings_current>$ui_savings_page</a>
+      <a href="/?view=goal" data-view="goal"$goal_current>$ui_goal_page</a>
+    </nav>
+    <div class="layout">
+      <section class="card inputs" aria-labelledby="inputs-title">
+        <h2 id="inputs-title">$ui_details</h2>
+        <form method="post" action="/" id="savings-form" autocomplete="off">
+          <input type="hidden" name="view" value="$view">
+          <input type="hidden" name="language" value="$language">
+          $status
+          <div class="field">
+              <label for="currency">$ui_currency</label>
+              <div class="control">
+                <select id="currency" name="currency" aria-describedby="currency-note currency-error"$currency_invalid>
+                  $currency_options
+                </select>
+              </div>
+              <p class="help currency-note" id="currency-note" role="status"></p>
+              <p class="field-error" id="currency-error">$currency_error</p>
+          </div>
+          <div class="view-fields"$savings_hidden>
+          <fieldset class="form-section">
+            <legend>$ui_deposits</legend>
+            <div class="field">
+              <label for="initial">$ui_starting</label>
+              <div class="control">
+                <input id="initial" name="initial" inputmode="$amount_inputmode" maxlength="24"$savings_required value="$initial" aria-describedby="initial-words initial-help initial-error"$initial_invalid>
+                <span data-currency-unit aria-hidden="true">$currency</span>
+              </div>
+              <p class="help amount-words" id="initial-words"></p>
+              <p class="help" id="initial-help">$amount_help</p>
+              <p class="field-error" id="initial-error">$initial_error</p>
+            </div>
+            <div class="optional-entry">
+              <label class="toggle-control optional-toggle" for="monthly-toggle">
+                <span>$ui_monthly_deposit</span>
+                <input type="hidden" name="monthly_enabled" value="0">
+                <input id="monthly-toggle" type="checkbox" role="switch" name="monthly_enabled" value="1" aria-controls="monthly-field"$monthly_checked>
+                <span class="toggle-track" aria-hidden="true"></span>
+              </label>
+              <div id="monthly-field" class="field optional-field">
+                <label for="monthly">$ui_amount</label>
+                <div class="control">
+                  <input id="monthly" name="monthly" inputmode="$amount_inputmode" maxlength="24" value="$monthly" aria-describedby="monthly-words initial-help monthly-error"$monthly_invalid>
+                  <span data-currency-unit aria-hidden="true">$currency</span>
+                </div>
+                <p class="help amount-words" id="monthly-words"></p>
+                <p class="field-error" id="monthly-error">$monthly_error</p>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset class="form-section" id="savings-period">
+            <legend>$ui_savings_period</legend>
+            <div class="field">
+              <label for="deposit_date">$ui_deposit_date</label>
+              <div class="control">
+                <input id="deposit_date" name="deposit_date" type="date" max="9999-12-31"$savings_required value="$deposit_date" aria-describedby="deposit_date-error"$deposit_date_invalid>
+              </div>
+              <p class="field-error" id="deposit_date-error">$deposit_date_error</p>
+            </div>
+            <div id="term-fields">
+              <div class="field-pair term-entry">
+                <div class="field">
+                  <label for="term_length">$ui_term_length <span class="optional">$ui_optional</span></label>
+                  <div class="control">
+                    <input id="term_length" name="term_length" inputmode="numeric" maxlength="4" value="$term_length" aria-describedby="term_length-error"$term_length_invalid>
+                  </div>
+                  <p class="field-error" id="term_length-error">$term_length_error</p>
+                </div>
+                <div class="field">
+                  <label for="term_unit">$ui_term_unit</label>
+                  <div class="control">
+                    <select id="term_unit" name="term_unit" aria-describedby="term_unit-error"$term_unit_invalid>
+                      $term_unit_options
+                    </select>
+                  </div>
+                  <p class="field-error" id="term_unit-error">$term_unit_error</p>
+                </div>
+              </div>
+            </div>
+            <div class="field-pair date-pair">
+              <div class="field">
+                <label for="maturity_date">$ui_maturity_date</label>
+                <div class="control">
+                  <input id="maturity_date" type="date" readonly value="$maturity_date" aria-describedby="maturity-help">
+                </div>
+                <p class="help" id="maturity-help">$ui_maturity_help</p>
+              </div>
+              <div class="optional-entry">
+                <label class="toggle-control optional-toggle" for="withdrawal-toggle">
+                  <span>$ui_withdrawal_date</span>
+                  <input type="hidden" name="withdrawal_enabled" value="0">
+                  <input id="withdrawal-toggle" type="checkbox" role="switch" name="withdrawal_enabled" value="1" aria-controls="withdrawal-field"$withdrawal_checked>
+                  <span class="toggle-track" aria-hidden="true"></span>
+                </label>
+                <div id="withdrawal-field" class="field optional-field">
+                  <label for="withdrawal_date" class="visually-hidden">$ui_withdrawal_date</label>
+                  <div class="control">
+                    <input id="withdrawal_date" name="withdrawal_date" type="date" max="9999-12-31" value="$withdrawal_date" aria-describedby="withdrawal-help withdrawal_date-error"$withdrawal_date_invalid>
+                  </div>
+                  <p class="field-error" id="withdrawal_date-error">$withdrawal_date_error</p>
+                </div>
+                <p class="help" id="withdrawal-help">$ui_withdrawal_help</p>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset class="form-section">
+            <legend>$ui_interest_payout</legend>
+            <p class="rate-preview" id="rate-preview" role="status" hidden></p>
+            <div class="field-pair">
+              <div class="field" id="fixed-rate-field">
+                <label for="fixed_rate">$ui_fixed_input</label>
+                <div class="control">
+                  <input id="fixed_rate" name="fixed_rate" inputmode="decimal" maxlength="12" value="$fixed_rate" aria-describedby="fixed_rate-error"$fixed_rate_invalid>
+                  <span aria-hidden="true">%</span>
+                </div>
+                <p class="field-error" id="fixed_rate-error">$fixed_rate_error</p>
+              </div>
+              <div class="field" id="non-term-rate-field">
+                <label for="non_term_rate">$ui_nonterm_input</label>
+                <div class="control">
+                  <input id="non_term_rate" name="non_term_rate" inputmode="decimal" maxlength="12" value="$non_term_rate" aria-describedby="non_term_rate-error"$non_term_rate_invalid>
+                  <span aria-hidden="true">%</span>
+                </div>
+                <p class="field-error" id="non_term_rate-error">$non_term_rate_error</p>
+              </div>
+            </div>
+            <fieldset id="payout" aria-describedby="payout-help payout-error"$payout_invalid>
+              <legend>$ui_payout_label</legend>
+              <div class="choice-options payout-options">
+                <label><input type="radio" name="payout" value="monthly"$payout_monthly_checked><span>$ui_monthly_choice</span></label>
+                <label><input type="radio" name="payout" value="end"$payout_end_checked><span>$ui_end_choice</span></label>
+                <label><input type="radio" name="payout" value="beginning"$payout_beginning_checked><span>$ui_beginning_choice</span></label>
+              </div>
+              <p class="help" id="payout-help">$ui_payout_end_help</p>
+              <p class="field-error" id="payout-error">$payout_error</p>
+            </fieldset>
+            <fieldset id="interest-method" aria-describedby="method-error"$method_invalid>
+              <legend>$ui_interest_method</legend>
+              <div class="choice-options">
+                <label><input type="radio" name="method" value="simple" required$simple_checked><span>$ui_simple</span></label>
+                <label><input type="radio" name="method" value="compound"$compound_checked><span>$ui_compound</span></label>
+              </div>
+              <p class="field-error" id="method-error">$method_error</p>
+            </fieldset>
+          </fieldset>
+          </div>
+          <div class="view-fields"$goal_hidden>
+            <fieldset class="form-section">
+              <legend>$ui_goal_details</legend>
+              <div class="field">
+                <label for="goal_amount">$ui_target_amount</label>
+                <div class="control">
+                  <input id="goal_amount" name="goal_amount" inputmode="$amount_inputmode" maxlength="24"$goal_required value="$goal_amount" aria-describedby="goal_amount-words goal_amount-help goal_amount-error"$goal_amount_invalid>
+                  <span data-currency-unit aria-hidden="true">$currency</span>
+                </div>
+                <p class="help amount-words" id="goal_amount-words"></p>
+                <p class="help" id="goal_amount-help">$amount_help</p>
+                <p class="field-error" id="goal_amount-error">$goal_amount_error</p>
+              </div>
+              <div class="field">
+                <label for="goal_initial">$ui_starting <span class="optional">$ui_optional</span></label>
+                <div class="control">
+                  <input id="goal_initial" name="goal_initial" inputmode="$amount_inputmode" maxlength="24" value="$goal_initial" aria-describedby="goal_initial-words goal_initial-error"$goal_initial_invalid>
+                  <span data-currency-unit aria-hidden="true">$currency</span>
+                </div>
+                <p class="help amount-words" id="goal_initial-words"></p>
+                <p class="field-error" id="goal_initial-error">$goal_initial_error</p>
+              </div>
+              <div class="field">
+                <label for="goal_rate">$ui_goal_rate</label>
+                <div class="control">
+                  <input id="goal_rate" name="goal_rate" inputmode="decimal" maxlength="12"$goal_required value="$goal_rate" aria-describedby="goal_rate-error"$goal_rate_invalid>
+                  <span aria-hidden="true">%</span>
+                </div>
+                <p class="field-error" id="goal_rate-error">$goal_rate_error</p>
+              </div>
+            </fieldset>
+            <fieldset class="form-section">
+              <legend>$ui_savings_period</legend>
+              <div class="field-pair">
+                <div class="field">
+                  <label for="goal_start">$ui_goal_start</label>
+                  <div class="control"><input id="goal_start" name="goal_start" type="date" max="9999-12-31"$goal_required value="$goal_start" aria-describedby="goal_start-error"$goal_start_invalid></div>
+                  <p class="field-error" id="goal_start-error">$goal_start_error</p>
+                </div>
+                <div class="field">
+                  <label for="goal_date">$ui_target_date</label>
+                  <div class="control"><input id="goal_date" name="goal_date" type="date" max="9999-12-31" value="$goal_date" aria-describedby="goal-period-help goal_date-error"$goal_date_invalid></div>
+                  <p class="field-error" id="goal_date-error">$goal_date_error</p>
+                </div>
+              </div>
+              <div class="field-pair term-entry">
+                <div class="field">
+                  <label for="goal_length">$ui_term_length</label>
+                  <div class="control"><input id="goal_length" name="goal_length" inputmode="numeric" maxlength="4" value="$goal_length" aria-describedby="goal-period-help goal_length-error"$goal_length_invalid></div>
+                  <p class="field-error" id="goal_length-error">$goal_length_error</p>
+                </div>
+                <div class="field">
+                  <label for="goal_unit">$ui_term_unit</label>
+                  <div class="control"><select id="goal_unit" name="goal_unit" aria-describedby="goal_unit-error"$goal_unit_invalid>$goal_unit_options</select></div>
+                  <p class="field-error" id="goal_unit-error">$goal_unit_error</p>
+                </div>
+              </div>
+              <p class="help" id="goal-period-help">$ui_goal_period_help</p>
+            </fieldset>
+          </div>
+          <button type="submit">$ui_calculate <span aria-hidden="true">→</span></button>
+          <button type="submit" class="language-submit" name="change_language" value="1" formnovalidate hidden></button>
+          <button type="submit" name="switch_view" formnovalidate hidden></button>
+        </form>
+        <p class="method">$ui_method_note</p>
+      </section>
+      <div class="results">$results</div>
+    </div>
+    <div class="goose" aria-hidden="true" hidden>
+      <div class="goose-bird">
+        <i class="goose-foot"></i><i class="goose-foot"></i>
+        <i class="goose-body"></i><i class="goose-neck"></i><i class="goose-head"></i>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
